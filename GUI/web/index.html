@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>笔记本键盘控制工具</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <div class="titlebar" id="titlebar">
+      <div class="brand">⌨ 笔记本键盘控制工具</div>
+      <button class="titlebar-btn" id="btnTheme" title="切换浅色/深色">☀</button>
+      <button class="titlebar-btn" id="btnMin">─</button>
+      <button class="titlebar-btn close" id="btnClose">✕</button>
+    </div>
+
+    <div class="body-row">
+      <div class="sidebar">
+        <button class="nav-item active" data-panel="overview"><span class="icon">◈</span>状态总览</button>
+        <button class="nav-item" data-panel="temp"><span class="icon">◐</span>临时屏蔽</button>
+        <button class="nav-item" data-panel="permanent"><span class="icon">◆</span>永久禁用</button>
+        <button class="nav-item" data-panel="devices"><span class="icon">☰</span>设备列表</button>
+      </div>
+
+      <div class="content">
+        <div class="panel active" id="panel-overview">
+          <h1>状态总览</h1>
+          <p class="desc">查看当前内置键盘的屏蔽状态。</p>
+
+          <div class="card">
+            <div class="status-dot" id="dotTempOv"></div>
+            <div class="info">
+              <div class="title">临时屏蔽（Interception 驱动）</div>
+              <div class="status-text" id="lblTempOv">检测中...</div>
+              <div class="hint">需要程序保持运行才会持续屏蔽，随时可开关。</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="status-dot" id="dotPermOv"></div>
+            <div class="info">
+              <div class="title">永久禁用（注册表 i8042prt）</div>
+              <div class="status-text" id="lblPermOv">检测中...</div>
+              <div class="hint">不需要程序运行即可持续生效，切换后需重启电脑。</div>
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button class="btn ghost" id="btnRefreshOv">刷新状态</button>
+          </div>
+        </div>
+
+        <div class="panel" id="panel-temp">
+          <h1>临时屏蔽内置键盘</h1>
+          <p class="desc">启动后台过滤程序，只拦截硬件 ID 包含 "ACPI" 的内置键盘，外接键盘不受影响。关闭程序或点击停止即可恢复。</p>
+          <p class="warn">注意：极少数情况下，若与安全软件的键盘保护驱动冲突，关闭屏蔽后内置键盘可能暂时无响应，重启电脑可恢复正常。</p>
+
+          <div class="card">
+            <div class="status-dot" id="dotTemp"></div>
+            <div class="info">
+              <div class="title" id="lblTemp">状态：检测中...</div>
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button class="btn" id="btnTempToggle">开启屏蔽</button>
+          </div>
+        </div>
+
+        <div class="panel" id="panel-permanent">
+          <h1>永久禁用内置键盘</h1>
+          <p class="desc">直接禁用内置键盘背后的 i8042prt 驱动服务，不需要任何程序运行即可一直生效。切换状态后需要重启电脑才会真正生效。</p>
+          <p class="warn">注意：这是系统级驱动改动，会影响所有走 PS/2 端口的设备（外接 USB/蓝牙键鼠不受影响）。</p>
+
+          <div class="card">
+            <div class="status-dot" id="dotPerm"></div>
+            <div class="info">
+              <div class="title" id="lblPerm">状态：检测中...</div>
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button class="btn" id="btnPermToggle">永久禁用（需重启）</button>
+            <button class="btn ghost" id="btnReboot">立即重启电脑</button>
+          </div>
+        </div>
+
+        <div class="panel" id="panel-devices">
+          <h1>键盘设备列表</h1>
+          <p class="desc">显示当前系统识别到的所有键盘设备，标注可能的内置键盘。</p>
+          <div class="btn-row" style="margin-top:0;margin-bottom:4px;">
+            <button class="btn ghost" id="btnRefreshDevices">刷新列表</button>
+          </div>
+          <table class="device-table">
+            <thead><tr><th style="width:70px">状态</th><th style="width:200px">名称</th><th>硬件 ID</th><th style="width:100px">备注</th></tr></thead>
+            <tbody id="deviceTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

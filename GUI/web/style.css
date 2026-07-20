@@ -1,0 +1,264 @@
+:root {
+  --bg-window: #1b1c1e;
+  --bg-titlebar: #202124;
+  --bg-sidebar: #1f2022;
+  --bg-content: #1e1f22;
+  --bg-card: #242527;
+  --border-soft: rgba(255, 255, 255, 0.09);
+  --border-faint: rgba(255, 255, 255, 0.05);
+
+  --text-heading: #eceef2;
+  --text-primary: #e4e5e8;
+  --text-secondary: #aaacb4;
+  --text-muted: #8b8d96;
+
+  --accent: #4c8dff;
+  --accent-strong: #3f7fe0;
+  --accent-strong-hover: #3670c9;
+  --accent-soft-bg: rgba(76, 141, 255, 0.14);
+
+  --danger-color: #ff8a94;
+  --danger-bg: #3a2226;
+  --danger-border: #5a2b30;
+  --danger-hover-bg: #4a262b;
+
+  --matched-color: #7bdb9a;
+  --matched-dot: #3ecf6c;
+  --matched-bg: rgba(62, 207, 108, 0.1);
+
+  --unmatched-dot: #6b6d76;
+}
+
+html[data-theme="light"] {
+  --bg-window: #f5f6f8;
+  --bg-titlebar: #eceef2;
+  --bg-sidebar: #eef0f3;
+  --bg-content: #f5f6f8;
+  --bg-card: #ffffff;
+  --border-soft: rgba(0, 0, 0, 0.1);
+  --border-faint: rgba(0, 0, 0, 0.06);
+
+  --text-heading: #1c1d1f;
+  --text-primary: #2a2b2e;
+  --text-secondary: #5b5d64;
+  --text-muted: #797b83;
+
+  --accent: #3672e0;
+  --accent-strong: #3672e0;
+  --accent-strong-hover: #2c60c2;
+  --accent-soft-bg: rgba(54, 114, 224, 0.12);
+
+  --danger-color: #c23b45;
+  --danger-bg: #fbe9ea;
+  --danger-border: #f0c4c7;
+  --danger-hover-bg: #f6d8da;
+
+  --matched-color: #1f8a4c;
+  --matched-dot: #2fb866;
+  --matched-bg: rgba(47, 184, 102, 0.12);
+
+  --unmatched-dot: #b7b9c0;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: transparent;
+  overflow: hidden;
+  font-family: "Segoe UI Variable", "Segoe UI", "Microsoft YaHei", system-ui, sans-serif;
+  font-size: 13px;
+  color: var(--text-primary);
+  user-select: none;
+}
+
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  background: var(--bg-window);
+  border: 1px solid var(--border-soft);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.titlebar {
+  height: 36px;
+  flex: 0 0 auto;
+  background: var(--bg-titlebar);
+  display: flex;
+  align-items: center;
+  -webkit-app-region: drag;
+}
+
+.titlebar .brand {
+  padding-left: 14px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  flex: 1;
+}
+
+.titlebar-btn {
+  -webkit-app-region: no-drag;
+  width: 44px;
+  height: 36px;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.titlebar-btn:hover { background: var(--border-soft); }
+.titlebar-btn.close:hover { background: #e81123; color: #fff; }
+
+.body-row {
+  flex: 1 1 auto;
+  display: flex;
+  min-height: 0;
+}
+
+.sidebar {
+  width: 176px;
+  flex: 0 0 auto;
+  background: var(--bg-sidebar);
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.nav-item {
+  height: 40px;
+  border-radius: 8px;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  text-align: left;
+  padding: 0 14px;
+  font-size: 13px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: background 0.12s ease, color 0.12s ease;
+}
+.nav-item:hover { background: rgba(255, 255, 255, 0.04); }
+.nav-item.active {
+  background: var(--accent-soft-bg);
+  color: var(--text-heading);
+  box-shadow: inset 2px 0 0 var(--accent);
+}
+.nav-item .icon { font-size: 15px; width: 18px; text-align: center; }
+
+.content {
+  flex: 1 1 auto;
+  background: var(--bg-content);
+  padding: 22px 26px;
+  overflow-y: auto;
+}
+
+.panel { display: none; animation: fadein 0.12s ease; }
+.panel.active { display: block; }
+@keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
+
+.panel h1 {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-heading);
+  margin: 0 0 8px;
+}
+.panel .desc {
+  color: var(--text-muted);
+  font-size: 12.5px;
+  line-height: 1.6;
+  margin: 0 0 18px;
+  max-width: 640px;
+}
+.warn {
+  color: var(--danger-color);
+  font-size: 12px;
+  line-height: 1.6;
+  margin: -6px 0 16px;
+  max-width: 640px;
+}
+
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-soft);
+  border-radius: 0;
+  padding: 14px 16px;
+  margin-bottom: 14px;
+  max-width: 680px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.status-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  margin-top: 5px;
+  flex: 0 0 auto;
+  background: var(--unmatched-dot);
+  transition: background 0.15s ease;
+}
+.status-dot.on { background: var(--matched-dot); box-shadow: 0 0 6px var(--matched-dot); }
+
+.card .info { flex: 1; }
+.card .title { font-weight: 600; color: var(--text-heading); font-size: 13px; margin-bottom: 2px; }
+.card .status-text { font-size: 12.5px; color: var(--text-muted); margin-bottom: 4px; }
+.card .status-text.on { color: var(--matched-color); }
+.card .hint { font-size: 11.5px; color: var(--text-muted); }
+
+.btn {
+  border: none;
+  border-radius: 8px;
+  padding: 9px 18px;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  color: #fff;
+  background: var(--accent-strong);
+  transition: background 0.12s ease;
+}
+.btn:hover { background: var(--accent-strong-hover); }
+.btn.danger { background: var(--danger-bg); color: var(--danger-color); border: 1px solid var(--danger-border); }
+.btn.danger:hover { background: var(--danger-hover-bg); }
+.btn.ghost { background: transparent; color: var(--text-primary); border: 1px solid var(--border-soft); }
+.btn.ghost:hover { background: var(--border-faint); }
+.btn-row { display: flex; gap: 10px; margin-top: 14px; }
+
+table.device-table {
+  width: 100%;
+  max-width: 720px;
+  border-collapse: collapse;
+  margin-top: 14px;
+  font-size: 12.5px;
+}
+table.device-table th {
+  text-align: left;
+  color: var(--text-muted);
+  font-weight: 600;
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--border-soft);
+}
+table.device-table td {
+  padding: 7px 10px;
+  border-bottom: 1px solid var(--border-faint);
+  color: var(--text-primary);
+}
+table.device-table tr:hover td { background: rgba(255, 255, 255, 0.03); }
+table.device-table td.muted { color: var(--text-muted); }
+table.device-table td.tag { color: var(--matched-color); font-size: 11.5px; }
+
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-thumb { background: var(--border-soft); border-radius: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
